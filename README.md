@@ -7,12 +7,20 @@ Dev preview site: [coreofscience-dev.web.app](https://coreofscience-dev.web.app)
 
 ## Development
 
-Get started by installing `node` in your system via [nvm], then start the
-development server using. And then:
+This project uses [Vite+] (`vp`) to manage Node.js, `pnpm`, formatting, linting,
+and scripts. Install `vp`, then install dependencies and start the development
+server:
 
 ```console
-npm ci
-npm start
+vp install
+vp run dev
 ```
 
-[nvm]: https://github.com/nvm-sh/nvm
+Common commands:
+
+- `vp run dev` — start the Astro development server
+- `vp run build` — build the production site to `dist/`
+- `vp run preview` — preview the production build locally
+- `vp check` — run formatting, linting, and type checks (`vp check --fix` to autofix)
+
+[Vite+]: https://viteplus.dev/
