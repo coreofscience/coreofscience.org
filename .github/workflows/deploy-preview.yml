@@ -3,6 +3,10 @@ name: Deploy to Preview Channel
 on:
   pull_request:
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   build_and_preview:
     runs-on: ubuntu-latest
@@ -28,11 +32,34 @@ jobs:
           FIREBASE_MEASUREMENT_ID: "G-RN1WPXBDB2"
 
       - name: Ship it
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_DEV_SERVICE_ACCOUNT }}"
-          expires: 30d
-          projectId: dev
         env:
-          FIREBASE_CLI_PREVIEWS: hostingchannels
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_DEV_SERVICE_ACCOUNT }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-service-account.json"
+          DEPLOY_OUTPUT="$RUNNER_TEMP/firebase-deploy.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS" "$DEPLOY_OUTPUT"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          chmod 600 "$GOOGLE_APPLICATION_CREDENTIALS"
+          export GOOGLE_APPLICATION_CREDENTIALS
+
+          if ! vp dlx --silent -p firebase-tools firebase hosting:channel:deploy "pr${PR_NUMBER}" \
+            --expires 30d \
+            --project dev \
+            --non-interactive \
+            --json > "$DEPLOY_OUTPUT"; then
+            cat "$DEPLOY_OUTPUT"
+            exit 1
+          fi
+
+          DEPLOY_JSON=$(sed -n '/^{/,$p' "$DEPLOY_OUTPUT")
+          PREVIEW_URL=$(printf '%s' "$DEPLOY_JSON" | jq -r '.result | to_entries[0].value.url // empty')
+          EXPIRE_TIME=$(printf '%s' "$DEPLOY_JSON" | jq -r '.result | to_entries[0].value.expireTime // empty')
+
+          if [ -n "$PREVIEW_URL" ]; then
+            echo "Preview URL: $PREVIEW_URL"
+            BODY=$(printf 'Visit the preview URL for this PR (updated for commit %s):\n\n%s\n\n<sub>Expires %s</sub>' "${GITHUB_SHA::7}" "$PREVIEW_URL" "$EXPIRE_TIME")
+            printf '%s\n' "$BODY" >> "$GITHUB_STEP_SUMMARY"
+            gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body "$BODY"
+          fi
