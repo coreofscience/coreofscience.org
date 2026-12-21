@@ -11,16 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Grab node
-        uses: actions/setup-node@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.1
         with:
-          node-version: "22"
-          cache: "npm"
+          cache: true
 
       - name: Build it
-        run: |
-          npm ci
-          npm run build
+        run: vp run build
         env:
           CI: true
           FIREBASE_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY_PROD }}
