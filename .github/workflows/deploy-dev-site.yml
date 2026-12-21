@@ -29,10 +29,13 @@ jobs:
           FIREBASE_APP_ID: "1:421154467745:web:d7dd5ed17243869ba765e0"
           FIREBASE_MEASUREMENT_ID: "G-RN1WPXBDB2"
 
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        name: Ship site
-        with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_DEV_SERVICE_ACCOUNT }}"
-          projectId: dev
-          channelId: live
+      - name: Ship site
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_DEV_SERVICE_ACCOUNT }}
+        run: |
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-service-account.json"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          chmod 600 "$GOOGLE_APPLICATION_CREDENTIALS"
+          export GOOGLE_APPLICATION_CREDENTIALS
+          vp dlx -p firebase-tools firebase deploy --only hosting --project dev --non-interactive
