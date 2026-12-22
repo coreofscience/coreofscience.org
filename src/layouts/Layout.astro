@@ -6,17 +6,13 @@ import Sponsors from "../components/Sponsors.astro";
 
 export interface Props {
   title?: string;
-  slogan?: string;
 }
 
-const {
-  title = "Core of <strong>Science</strong>",
-  slogan = "<strong>connecting people</strong> through sharing knowledge",
-} = Astro.props;
+const { title = "Core of <strong>Science</strong>" } = Astro.props;
 ---
 
 <Base title={title}>
-  <Header title={title} slogan={slogan} />
+  <Header />
   <main class="container m-auto">
     <slot />
     <Sponsors />
