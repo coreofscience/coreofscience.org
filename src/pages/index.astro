@@ -14,14 +14,14 @@ const pillars = [
     title: "Technology",
     description:
       "Equipping researchers and learners with practical fluency across modern computational and open-source tools.",
-    dotClass: "bg-brand-bright",
+    dotClass: "bg-brand-bright dark:bg-emerald-400",
   },
   {
     index: "03",
     title: "Innovation",
     description:
       "Connecting people and academic institutions to transform shared knowledge into lasting scientific impact.",
-    dotClass: "bg-earth-ring",
+    dotClass: "bg-earth-ring dark:bg-amber-600",
   },
 ];
 ---
@@ -35,29 +35,30 @@ const pillars = [
     ></div>
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-emerald-200/25 blur-3xl"
+      class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-emerald-200/25 blur-3xl dark:bg-emerald-500/12"
     ></div>
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute -bottom-24 -left-16 h-80 w-80 rounded-full bg-amber-200/20 blur-3xl"
+      class="pointer-events-none absolute -bottom-24 -left-16 h-80 w-80 rounded-full bg-amber-200/20 blur-3xl dark:bg-amber-500/8"
     ></div>
 
     <div class="relative mx-auto max-w-5xl px-6 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-24">
       <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <!-- Hero copy -->
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-200/90 bg-brand-soft/90 px-3.5 py-1.5 font-mono text-xs font-medium tracking-wider text-brand uppercase">
-            <span class="h-1.5 w-1.5 rounded-full bg-brand-bright"></span>
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-200/90 bg-brand-soft/90 px-3.5 py-1.5 font-mono text-xs font-medium tracking-wider text-brand uppercase dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-bright dark:bg-emerald-400"></span>
             Non-Profit Organization
           </div>
 
-          <h1 class="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.35rem]">
-            Dedicated to <span class="text-brand">science</span>, powered by shared knowledge.
+          <h1 class="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.35rem] dark:text-white">
+            Dedicated to <span class="text-brand dark:text-emerald-400">science</span>, powered by
+            shared knowledge.
           </h1>
 
-          <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl dark:text-slate-300">
             Our mission is{" "}
-            <strong class="font-semibold text-slate-950 underline decoration-brand/35 decoration-2 underline-offset-4">
+            <strong class="font-semibold text-slate-950 underline decoration-brand/35 decoration-2 underline-offset-4 dark:text-white dark:decoration-emerald-400/50">
               training in data science
             </strong>{" "}
             for research, technology, and innovation.
@@ -66,7 +67,7 @@ const pillars = [
           <div class="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="mailto:director@coreofscience.org"
-              class="inline-flex items-center gap-2.5 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              class="inline-flex items-center gap-2.5 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 dark:focus-visible:outline-emerald-400"
             >
               Get in touch
               <svg
@@ -87,7 +88,7 @@ const pillars = [
 
             <a
               href="#partners"
-              class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-700 transition-colors duration-200 hover:border-slate-300 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-700 transition-colors duration-200 hover:border-slate-300 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:border-white/30 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:outline-emerald-400"
             >
               Our partners
               <svg
@@ -122,7 +123,7 @@ const pillars = [
                 cy="170"
                 r="144"
                 stroke="currentColor"
-                class="text-slate-200/90"
+                class="text-slate-200/90 dark:text-white/15"
                 stroke-width="1"
                 stroke-dasharray="4 6"
               />
@@ -131,40 +132,40 @@ const pillars = [
                 cy="170"
                 r="104"
                 stroke="currentColor"
-                class="text-slate-200"
+                class="text-slate-200 dark:text-white/12"
                 stroke-width="1"
               />
-              <circle cx="170" cy="170" r="76" class="fill-white" />
+              <circle cx="170" cy="170" r="76" class="fill-white dark:fill-slate-100" />
               <circle
                 cx="170"
                 cy="170"
                 r="76"
                 stroke="currentColor"
-                class="text-slate-200/80"
+                class="text-slate-200/80 dark:text-white/25"
                 stroke-width="1"
               />
             </svg>
 
             <div class="relative z-10 flex h-36 w-36 items-center justify-center rounded-full">
               <img
-                src="/assets/logo-color.png"
+                src="/assets/logo/logo.svg"
                 alt="Core of Science emblem"
                 class="h-28 w-28 object-contain drop-shadow-[0_10px_20px_rgba(13,15,60,0.08)]"
               />
             </div>
 
-            <span class="absolute top-3 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700 shadow-2xs">
+            <span class="absolute top-3 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700 shadow-2xs dark:border-white/15 dark:bg-[#101730] dark:text-slate-200">
               <span class="h-2 w-2 rounded-full bg-amber-ring"></span>
               Research
             </span>
 
-            <span class="absolute bottom-8 left-0 z-20 inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700 shadow-2xs sm:left-1">
-              <span class="h-2 w-2 rounded-full bg-brand-bright"></span>
+            <span class="absolute bottom-8 left-0 z-20 inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700 shadow-2xs sm:left-1 dark:border-white/15 dark:bg-[#101730] dark:text-slate-200">
+              <span class="h-2 w-2 rounded-full bg-brand-bright dark:bg-emerald-400"></span>
               Technology
             </span>
 
-            <span class="absolute right-0 bottom-8 z-20 inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700 shadow-2xs sm:right-1">
-              <span class="h-2 w-2 rounded-full bg-earth-ring"></span>
+            <span class="absolute right-0 bottom-8 z-20 inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700 shadow-2xs sm:right-1 dark:border-white/15 dark:bg-[#101730] dark:text-slate-200">
+              <span class="h-2 w-2 rounded-full bg-earth-ring dark:bg-amber-600"></span>
               Innovation
             </span>
           </div>
@@ -172,20 +173,22 @@ const pillars = [
       </div>
 
       <!-- Mission Pillars -->
-      <div class="mt-16 border-t border-slate-200/80 pt-12 sm:mt-20">
+      <div class="mt-16 border-t border-slate-200/80 pt-12 sm:mt-20 dark:border-white/10">
         <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
           {pillars.map((pillar) => (
-            <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-xs">
+            <article class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-xs dark:border-white/10 dark:bg-[#0e142a] dark:hover:border-white/20">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-slate-500">
+                <span class="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-slate-500 dark:text-slate-400">
                   <span class={`h-2 w-2 rounded-full ${pillar.dotClass}`} />
                   {pillar.index}
                 </span>
               </div>
-              <h2 class="mt-4 text-lg font-semibold tracking-tight text-slate-950">
+              <h2 class="mt-4 text-lg font-semibold tracking-tight text-slate-950 dark:text-white">
                 {pillar.title}
               </h2>
-              <p class="mt-2 text-sm leading-relaxed text-slate-600">{pillar.description}</p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {pillar.description}
+              </p>
             </article>
           ))}
         </div>

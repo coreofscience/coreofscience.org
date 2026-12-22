@@ -21,24 +21,29 @@ const sponsors = [
 ];
 ---
 
-<section id="partners" class="border-t border-slate-200/80 bg-white">
+<section
+  id="partners"
+  class="border-t border-slate-200/80 bg-white dark:border-white/10 dark:bg-[#0b1024]"
+>
   <div class="mx-auto flex max-w-5xl flex-col items-center px-6 py-16 text-center sm:px-8 sm:py-24">
-    <p class="font-mono text-xs font-medium tracking-[0.2em] text-slate-500 uppercase">
+    <p class="font-mono text-xs font-medium tracking-[0.2em] text-slate-500 uppercase dark:text-slate-400">
       Our Guiding Principle
     </p>
 
-    <blockquote class="mt-5 max-w-3xl font-serif text-3xl leading-[1.18] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-      &ldquo;<span class="font-semibold text-brand">Connecting people</span>{" "}
-      <span class="font-normal text-slate-800 italic">through sharing knowledge</span>&rdquo;
+    <blockquote class="mt-5 max-w-3xl font-serif text-3xl leading-[1.18] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
+      <span class="font-semibold text-brand dark:text-emerald-400">&ldquo;Connecting people</span>{" "}
+      <span class="font-normal text-slate-800 italic dark:text-slate-200">
+        through sharing knowledge&rdquo;
+      </span>
     </blockquote>
 
     <div class="mt-14 w-full max-w-4xl">
       <div class="mb-8 flex items-center justify-center gap-4">
-        <span class="hidden h-px flex-1 bg-slate-200/80 sm:block"></span>
-        <h2 class="font-mono text-xs font-medium tracking-[0.16em] text-slate-500 uppercase sm:tracking-[0.2em]">
+        <span class="hidden h-px flex-1 bg-slate-200/80 sm:block dark:bg-white/10"></span>
+        <h2 class="font-mono text-xs font-medium tracking-[0.16em] text-slate-500 uppercase sm:tracking-[0.2em] dark:text-slate-400">
           Academic &amp; Research Partners
         </h2>
-        <span class="hidden h-px flex-1 bg-slate-200/80 sm:block"></span>
+        <span class="hidden h-px flex-1 bg-slate-200/80 sm:block dark:bg-white/10"></span>
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
@@ -49,10 +54,10 @@ const sponsors = [
             target="_blank"
             rel="noreferrer noopener"
             title={sponsor.name}
-            class="group flex h-28 items-center justify-center rounded-2xl border border-slate-200/75 bg-[#fafbf9] px-6 py-5 transition-all duration-300 hover:border-brand/30 hover:bg-white hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-32"
+            class="group flex h-28 items-center justify-center rounded-2xl border border-slate-200/75 bg-[#fafbf9] px-6 py-5 transition-all duration-300 hover:border-brand/30 hover:bg-white hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-32 dark:border-white/15 dark:bg-slate-100 dark:hover:border-emerald-400/50 dark:hover:bg-white dark:focus-visible:outline-emerald-400"
           >
             <img
-              class="max-h-14 w-auto max-w-full object-contain opacity-75 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 sm:max-h-16"
+              class="max-h-14 w-auto max-w-full object-contain opacity-75 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 sm:max-h-16 dark:opacity-85"
               src={sponsor.logo}
               alt={sponsor.name}
             />

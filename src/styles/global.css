@@ -17,3 +17,9 @@
   background-image: radial-gradient(circle, rgb(15 23 42 / 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
+
+@media (prefers-color-scheme: dark) {
+  .bg-science-grid {
+    background-image: radial-gradient(circle, rgb(226 232 240 / 0.09) 1px, transparent 1px);
+  }
+}

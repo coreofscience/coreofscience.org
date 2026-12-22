@@ -42,7 +42,9 @@ const currentYear = new Date().getFullYear();
 
     <meta name="msapplication-TileColor" content="#ffffff" />
     <meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
-    <meta name="theme-color" content="#009d35" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafbf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080c1c" media="(prefers-color-scheme: dark)" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +68,7 @@ const currentYear = new Date().getFullYear();
       </>
     )}
   </head>
-  <body class="grid min-h-dvh grid-rows-[auto_1fr_auto] bg-[#fafbf9] font-sans text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-950">
+  <body class="grid min-h-dvh grid-rows-[auto_1fr_auto] bg-[#fafbf9] font-sans text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-950 dark:bg-[#080c1c] dark:text-slate-100 dark:selection:bg-emerald-500/25 dark:selection:text-emerald-200">
     <slot />
   </body>
 </html>
