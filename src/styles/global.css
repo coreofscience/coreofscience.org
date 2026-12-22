@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand: #008a2e;
+  --color-brand-bright: #009d35;
+  --color-brand-soft: #edf7f0;
+  --color-amber-ring: #efa100;
+  --color-earth-ring: #7c4d19;
+  --color-navy-core: #070e3c;
+}
+
+.bg-science-grid {
+  background-image: radial-gradient(circle, rgb(15 23 42 / 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bg-science-grid {
+    background-image: radial-gradient(circle, rgb(226 232 240 / 0.09) 1px, transparent 1px);
+  }
+}

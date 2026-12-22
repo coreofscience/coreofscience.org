@@ -1,43 +1,47 @@
 ---
-export interface Props {
-  title?: string;
-  slogan?: string;
-}
-
-const {
-  title = "Core of Science",
-  slogan = "Connecting people through sharing knowledge",
-} = Astro.props;
 ---
 
-<header>
-  <div class="container">
-    <a class="branding" href="/">
-      <img
-        class="branding-logo"
-        src="/assets/logo-white.png"
-        alt="Core of Science"
-        title="Core of Science"
-      />
+<header class="sticky top-0 z-20 border-b border-slate-200/75 bg-white/85 backdrop-blur-md dark:border-white/10 dark:bg-[#080c1c]/85">
+  <div class="mx-auto flex h-20 max-w-5xl items-center justify-between gap-4 px-6 sm:px-8">
+    <a
+      href="/"
+      class="inline-flex items-center rounded-sm transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark:focus-visible:outline-emerald-400"
+    >
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/logo/logo-full-dark.svg" />
+        <img
+          class="h-9 w-auto sm:h-10"
+          src="/assets/logo/logo-full.svg"
+          alt="Core of Science"
+          title="Core of Science"
+        />
+      </picture>
     </a>
-    <nav>
-      <ul>
-        <li>
-          <a href="/projects">Projects</a>
-        </li>
-        <li>
-          <a href="/about">About</a>
-        </li>
-        <li>
-          <a class="tos-link" href="https://tos.coreofscience.org/">
-            <img src="/assets/logo-tos.svg" /> ToS
-          </a>
-        </li>
-      </ul>
+
+    <nav aria-label="Primary" class="flex items-center gap-3 sm:gap-6">
+      <a
+        href="#partners"
+        class="hidden text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 sm:inline-block dark:text-slate-300 dark:hover:text-white"
+      >
+        Partners
+      </a>
+      <a
+        href="mailto:director@coreofscience.org"
+        class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-2xs transition-colors hover:border-brand/40 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:border-emerald-400/50 dark:hover:bg-white/10 dark:hover:text-emerald-300 dark:focus-visible:outline-emerald-400"
+      >
+        <svg
+          class="h-4 w-4 text-slate-400"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <rect x="2.75" y="4.5" width="14.5" height="11" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="m3.5 5.5 6.5 5 6.5-5" />
+        </svg>
+        Contact
+      </a>
     </nav>
-    <section class="title">
-      <h1 set:html={title}></h1>
-      <span class="slogan" set:html={slogan}></span>
-    </section>
   </div>
 </header>

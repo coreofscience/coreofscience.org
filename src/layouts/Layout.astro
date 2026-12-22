@@ -2,22 +2,18 @@
 import Base from "./Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import Sponsors from '../components/Sponsors.astro';
+import Sponsors from "../components/Sponsors.astro";
 
 export interface Props {
   title?: string;
-  slogan?: string;
 }
 
-const {
-  title = "Core of <strong>Science</strong>",
-  slogan = "<strong>connecting people</strong> through sharing knowledge",
-} = Astro.props;
+const { title = "Core of <strong>Science</strong>" } = Astro.props;
 ---
 
 <Base title={title}>
-  <Header title={title} slogan={slogan} />
-  <main>
+  <Header />
+  <main class="w-full">
     <slot />
     <Sponsors />
   </main>
