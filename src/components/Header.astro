@@ -4,40 +4,23 @@ export interface Props {
   slogan?: string;
 }
 
-const {
-  title = "Core of Science",
-  slogan = "Connecting people through sharing knowledge",
-} = Astro.props;
+const { title = "Core of Science", slogan = "Connecting people through sharing knowledge" } =
+  Astro.props;
 ---
 
-<header>
-  <div class="container">
-    <a class="branding" href="/">
+<header class="container m-auto flex flex-col gap-8 items-center">
+  <div class="flex flex-row justify-between items-center w-full">
+    <a href="/">
       <img
-        class="branding-logo"
+        class="brightness-0 w-auto h-16"
         src="/assets/logo-white.png"
         alt="Core of Science"
         title="Core of Science"
       />
     </a>
-    <nav>
-      <ul>
-        <li>
-          <a href="/projects">Projects</a>
-        </li>
-        <li>
-          <a href="/about">About</a>
-        </li>
-        <li>
-          <a class="tos-link" href="https://tos.coreofscience.org/">
-            <img src="/assets/logo-tos.svg" /> ToS
-          </a>
-        </li>
-      </ul>
-    </nav>
-    <section class="title">
-      <h1 set:html={title}></h1>
-      <span class="slogan" set:html={slogan}></span>
-    </section>
   </div>
+  <section class="flex flex-col gap-4">
+    <h1 class="text-2xl" set:html={title} />
+    <span class="text-2xl" set:html={slogan} />
+  </section>
 </header>
