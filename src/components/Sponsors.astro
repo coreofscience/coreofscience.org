@@ -9,7 +9,7 @@ const sponsors = [
   {
     id: "funlam",
     url: "https://www.funlam.edu.co/",
-    name: "Universidad Católica Luiz Amigó",
+    name: "Universidad Católica Luis Amigó",
     logo: "/assets/sponsors/funlam.svg",
   },
   {
@@ -21,23 +21,44 @@ const sponsors = [
 ];
 ---
 
-<section class="flex flex-col gap-8 items-center">
-  <div class="flex flex-col text-4xl gap-2 items-center">
-    <span class="font-bold text-green-700">"connecting people</span>
-    <br />
-    through sharing knowledge"
-  </div>
-  <div class="flex flex-row flex-wrap gap-4">
-    {sponsors.map((sponsor) => (
-      <a
-        class="h-24 not-hover:grayscale transition-colors"
-        id={sponsor.id}
-        href={sponsor.url}
-        target="_blank"
-        rel="norefereer noopener"
-      >
-        <img class="w-auto h-full" src={sponsor.logo} alt={sponsor.name} />
-      </a>
-    ))}
+<section id="partners" class="border-t border-slate-200/80 bg-white">
+  <div class="mx-auto flex max-w-5xl flex-col items-center px-6 py-16 text-center sm:px-8 sm:py-24">
+    <p class="font-mono text-xs font-medium tracking-[0.2em] text-slate-500 uppercase">
+      Our Guiding Principle
+    </p>
+
+    <blockquote class="mt-5 max-w-3xl font-serif text-3xl leading-[1.18] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+      &ldquo;<span class="font-semibold text-brand">Connecting people</span>{" "}
+      <span class="font-normal text-slate-800 italic">through sharing knowledge</span>&rdquo;
+    </blockquote>
+
+    <div class="mt-14 w-full max-w-4xl">
+      <div class="mb-8 flex items-center justify-center gap-4">
+        <span class="hidden h-px flex-1 bg-slate-200/80 sm:block"></span>
+        <h2 class="font-mono text-xs font-medium tracking-[0.16em] text-slate-500 uppercase sm:tracking-[0.2em]">
+          Academic &amp; Research Partners
+        </h2>
+        <span class="hidden h-px flex-1 bg-slate-200/80 sm:block"></span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+        {sponsors.map((sponsor) => (
+          <a
+            id={sponsor.id}
+            href={sponsor.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            title={sponsor.name}
+            class="group flex h-28 items-center justify-center rounded-2xl border border-slate-200/75 bg-[#fafbf9] px-6 py-5 transition-all duration-300 hover:border-brand/30 hover:bg-white hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-32"
+          >
+            <img
+              class="max-h-14 w-auto max-w-full object-contain opacity-75 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 sm:max-h-16"
+              src={sponsor.logo}
+              alt={sponsor.name}
+            />
+          </a>
+        ))}
+      </div>
+    </div>
   </div>
 </section>

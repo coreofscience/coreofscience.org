@@ -1,17 +1,43 @@
 ---
+const currentYear = new Date().getFullYear();
 ---
 
-<footer class="container m-auto">
-  <div>
-    <div>
-      <img class="brightness-0" src="/assets/logo-white.png" alt="Core of Science" />
+<footer class="border-t border-slate-200/80 bg-[#fafbf9]">
+  <div class="mx-auto max-w-5xl px-6 py-10 sm:px-8 sm:py-12">
+    <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <a
+        href="/"
+        class="inline-flex items-center rounded-sm transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+      >
+        <img
+          class="h-10 w-auto opacity-90 brightness-0"
+          src="/assets/logo-white.png"
+          alt="Core of Science"
+        />
+      </a>
+
+      <a
+        href="mailto:director@coreofscience.org"
+        class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        <svg
+          class="h-4 w-4 text-slate-400"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <rect x="2.75" y="4.5" width="14.5" height="11" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="m3.5 5.5 6.5 5 6.5-5" />
+        </svg>
+        director@coreofscience.org
+      </a>
     </div>
 
-    <div class="contact">
-      <a href="mailto:director@coreofscience.org">director@coreofscience.org</a>
+    <div class="mt-8 flex flex-col items-start justify-between gap-2 border-t border-slate-200/75 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+      <small class="text-xs">&copy; {currentYear} Core of Science, Corp.</small>
+      <span>Non-profit organization dedicated to science.</span>
     </div>
-  </div>
-  <div class="container">
-    <small>&copy; {new Date().getFullYear()} Core of Science, Corp.</small>
   </div>
 </footer>

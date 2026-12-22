@@ -8,17 +8,21 @@ export interface Props {
 const { title = "Core of Science" } = Astro.props;
 const rawTitle = title.replace(/<[^>]*>?/gm, "");
 const gtag = import.meta.env.FIREBASE_MEASUREMENT_ID;
+const currentYear = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Core or Science - Connecting people by sharing knowledge." />
-    <meta name="keywords" content="science, sharing, education, research" />
+    <meta
+      name="description"
+      content="Core of Science — Non-profit organization dedicated to science. Connecting people through sharing knowledge."
+    />
+    <meta name="keywords" content="science, data science, sharing, education, research" />
     <meta name="author" content="Core of Science, Corp." />
-    <meta name="copyright" content="2021 Core of Science." />
+    <meta name="copyright" content={`${currentYear} Core of Science, Corp.`} />
     <title>{rawTitle}</title>
 
     <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png" />
@@ -40,8 +44,10 @@ const gtag = import.meta.env.FIREBASE_MEASUREMENT_ID;
     <meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
     <meta name="theme-color" content="#009d35" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Oswald&family=Ubuntu:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -60,7 +66,7 @@ const gtag = import.meta.env.FIREBASE_MEASUREMENT_ID;
       </>
     )}
   </head>
-  <body class="grid min-h-dvh grid-rows-[auto_1fr_auto]">
+  <body class="grid min-h-dvh grid-rows-[auto_1fr_auto] bg-[#fafbf9] font-sans text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-950">
     <slot />
   </body>
 </html>
