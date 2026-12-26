@@ -6,6 +6,7 @@ interface Partner {
   url: string;
   urlLabel: string;
   logo: string;
+  logoDark?: string;
   logoAlt: string;
   description: string;
   services: string[];
@@ -18,7 +19,8 @@ const partners: Partner[] = [
     role: "Scientometric Partner",
     url: "https://metricsci.com/",
     urlLabel: "metricsci.com",
-    logo: "/assets/partners/logo.svg",
+    logo: "/assets/partners/metricsci.svg",
+    logoDark: "/assets/partners/metricsci-dark.svg",
     logoAlt: "MetricSci logo",
     description:
       "MetricSci provides personal scientometric services for researchers, helping scholars analyze scientific literature, map research domains, and uncover high-impact insights.",
@@ -72,13 +74,21 @@ const partners: Partner[] = [
               target="_blank"
               rel="noreferrer noopener"
               aria-label={`Visit ${partner.name}`}
-              class="flex min-h-44 items-center justify-center rounded-xl border border-slate-200/75 bg-[#f8fafc] p-8 transition-colors duration-200 hover:border-brand/30 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:col-span-5 md:h-full md:min-h-56 dark:border-white/15 dark:bg-slate-100 dark:hover:border-emerald-400/50 dark:hover:bg-white dark:focus-visible:outline-emerald-400"
+              class:list={[
+                "flex items-center justify-center border-b border-slate-200/75 py-4 pb-8 transition-opacity duration-200 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand md:col-span-5 md:border-r md:border-b-0 md:py-6 md:pr-10 md:pb-6 dark:border-white/10 dark:focus-visible:outline-emerald-400",
+                !partner.logoDark && "dark:rounded-xl dark:border-0 dark:bg-slate-100 dark:p-8",
+              ]}
             >
-              <img
-                src={partner.logo}
-                alt={partner.logoAlt}
-                class="max-h-28 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:max-h-32"
-              />
+              <picture class="flex w-full items-center justify-center">
+                {partner.logoDark && (
+                  <source media="(prefers-color-scheme: dark)" srcset={partner.logoDark} />
+                )}
+                <img
+                  src={partner.logo}
+                  alt={partner.logoAlt}
+                  class="max-h-28 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:max-h-32"
+                />
+              </picture>
             </a>
 
             <div class="md:col-span-7">
