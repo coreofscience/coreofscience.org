@@ -8,7 +8,6 @@ interface Partner {
   logo: string;
   logoAlt: string;
   description: string;
-  transitionNote: string;
   services: string[];
 }
 
@@ -23,8 +22,6 @@ const partners: Partner[] = [
     logoAlt: "MetricSci logo",
     description:
       "MetricSci provides personal scientometric services for researchers, helping scholars analyze scientific literature, map research domains, and uncover high-impact insights.",
-    transitionNote:
-      "Going forward, MetricSci provides the Tree of Science service, while Core of Science focuses on building and advancing bibx.",
     services: ["Personal scientometric services", "Tree of Science service"],
   },
 ];
@@ -98,10 +95,6 @@ const partners: Partner[] = [
 
               <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                 {partner.description}
-              </p>
-
-              <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {partner.transitionNote}
               </p>
 
               <ul class="mt-5 flex flex-wrap gap-2" aria-label={`${partner.name} services`}>
