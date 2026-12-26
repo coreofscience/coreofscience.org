@@ -1,0 +1,150 @@
+---
+interface Partner {
+  id: string;
+  name: string;
+  role: string;
+  url: string;
+  urlLabel: string;
+  logo: string;
+  logoAlt: string;
+  description: string;
+  transitionNote: string;
+  services: string[];
+}
+
+const partners: Partner[] = [
+  {
+    id: "metricsci",
+    name: "MetricSci",
+    role: "Scientometric Partner",
+    url: "https://metricsci.com/",
+    urlLabel: "metricsci.com",
+    logo: "/assets/partners/logo.svg",
+    logoAlt: "MetricSci logo",
+    description:
+      "MetricSci provides personal scientometric services for researchers, helping scholars analyze scientific literature, map research domains, and uncover high-impact insights.",
+    transitionNote:
+      "Going forward, MetricSci provides the Tree of Science service, while Core of Science focuses on building and advancing bibx.",
+    services: ["Personal scientometric services", "Tree of Science service"],
+  },
+];
+---
+
+<section
+  id="partners"
+  aria-labelledby="partners-heading"
+  class="relative scroll-mt-20 border-t border-slate-200/80 bg-[#fafbf9] dark:border-white/10 dark:bg-[#080c1c]"
+>
+  <div class="mx-auto max-w-5xl px-6 py-16 sm:px-8 sm:py-24">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-200/90 bg-brand-soft/90 px-3.5 py-1.5 font-mono text-xs font-medium tracking-wider text-brand uppercase dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-brand-bright dark:bg-emerald-400"></span>
+        Partners
+      </div>
+
+      <h2
+        id="partners-heading"
+        class="mt-5 text-3xl leading-[1.12] font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white"
+      >
+        Working with <span class="text-brand dark:text-emerald-400">partners</span> who serve
+        researchers.
+      </h2>
+
+      <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+        As we focus on building{" "}
+        <a
+          href="#bibx"
+          class="font-semibold text-slate-900 underline decoration-brand/40 decoration-2 underline-offset-4 transition-colors hover:text-brand dark:text-white dark:decoration-emerald-400/50 dark:hover:text-emerald-300"
+        >
+          bibx
+        </a>{" "}
+        for open-source citation analysis, we collaborate with specialized partners offering
+        dedicated scientometric services to the research community.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6">
+      {partners.map((partner) => (
+        <article
+          id={partner.id}
+          class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs transition-all duration-200 hover:border-slate-300/90 hover:shadow-sm sm:p-8 dark:border-white/10 dark:bg-[#0e142a] dark:hover:border-white/20"
+        >
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-stretch md:gap-10">
+            <a
+              href={partner.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={`Visit ${partner.name}`}
+              class="flex min-h-44 items-center justify-center rounded-xl border border-slate-200/75 bg-[#f8fafc] p-8 transition-colors duration-200 hover:border-brand/30 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:col-span-5 md:h-full md:min-h-56 dark:border-white/15 dark:bg-slate-100 dark:hover:border-emerald-400/50 dark:hover:bg-white dark:focus-visible:outline-emerald-400"
+            >
+              <img
+                src={partner.logo}
+                alt={partner.logoAlt}
+                class="max-h-28 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:max-h-32"
+              />
+            </a>
+
+            <div class="md:col-span-7">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-2 rounded-full border border-amber-200/90 bg-amber-50/90 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-amber-900 uppercase dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-amber-ring"></span>
+                  {partner.role}
+                </span>
+              </div>
+
+              <h3 class="mt-4 text-2xl font-bold tracking-tight text-slate-950 sm:text-[1.75rem] dark:text-white">
+                {partner.name}
+              </h3>
+
+              <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                {partner.description}
+              </p>
+
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {partner.transitionNote}
+              </p>
+
+              <ul class="mt-5 flex flex-wrap gap-2" aria-label={`${partner.name} services`}>
+                {partner.services.map((service) => (
+                  <li class="inline-flex items-center gap-2 rounded-md border border-slate-200/90 bg-[#fafbf9] px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:border-white/12 dark:bg-white/5 dark:text-slate-200">
+                    <span class="h-1.5 w-1.5 rounded-full bg-brand-bright dark:bg-emerald-400"></span>
+                    {service}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-7 flex flex-wrap items-center gap-4">
+                <a
+                  href={partner.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  class="inline-flex items-center gap-2.5 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 dark:focus-visible:outline-emerald-400"
+                >
+                  Visit {partner.name}
+                  <svg
+                    class="h-4 w-4"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5.5 14.5 14.5 5.5m0 0H7.25m7.25 0v7.25"
+                    />
+                  </svg>
+                </a>
+
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                  {partner.urlLabel}
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
