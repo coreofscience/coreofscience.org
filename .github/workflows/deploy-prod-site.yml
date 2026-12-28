@@ -27,7 +27,6 @@ jobs:
           FIREBASE_STORAGE_BUCKET: "coreofscience.appspot.com"
           FIREBASE_MESSAGING_SENDER_ID: "217902041600"
           FIREBASE_APP_ID: "1:217902041600:web:23a281f725d01d45"
-          FIREBASE_MEASUREMENT_ID: "G-S7D28K5ZT8"
 
       - name: Ship site
         env:
