@@ -8,7 +8,6 @@ export interface Props {
 
 const { title = "Core of Science" } = Astro.props;
 const rawTitle = title.replace(/<[^>]*>?/gm, "");
-const gtag = import.meta.env.FIREBASE_MEASUREMENT_ID;
 const currentYear = new Date().getFullYear();
 ---
 
@@ -50,21 +49,6 @@ const currentYear = new Date().getFullYear();
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fafbf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#080c1c" media="(prefers-color-scheme: dark)" />
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    {gtag && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gtag}`} />
-        <script
-          set:html={`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${gtag}');
-          `}
-        />
-      </>
-    )}
   </head>
   <body class="grid min-h-dvh grid-rows-[auto_1fr_auto] bg-[#fafbf9] font-sans text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-950 dark:bg-[#080c1c] dark:text-slate-100 dark:selection:bg-emerald-500/25 dark:selection:text-emerald-200">
     <slot />

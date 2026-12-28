@@ -20,14 +20,6 @@ jobs:
         run: vp run build
         env:
           CI: true
-          FIREBASE_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY_PROD }}
-          FIREBASE_AUTH_DOMAIN: "coreofscience.firebaseapp.com"
-          FIREBASE_DATABASE_URL: "https://coreofscience.firebaseio.com"
-          FIREBASE_PROJECT_ID: "coreofscience"
-          FIREBASE_STORAGE_BUCKET: "coreofscience.appspot.com"
-          FIREBASE_MESSAGING_SENDER_ID: "217902041600"
-          FIREBASE_APP_ID: "1:217902041600:web:23a281f725d01d45"
-          FIREBASE_MEASUREMENT_ID: "G-S7D28K5ZT8"
 
       - name: Ship site
         env:
