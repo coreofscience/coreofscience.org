@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import "../styles/global.css";
 
 export interface Props {
@@ -25,6 +26,10 @@ const currentYear = new Date().getFullYear();
     <meta name="copyright" content={`${currentYear} Core of Science, Corp.`} />
     <title>{rawTitle}</title>
 
+    <Font cssVariable="--font-plus-jakarta-sans" preload />
+    <Font cssVariable="--font-jetbrains-mono" preload />
+    <Font cssVariable="--font-newsreader" />
+
     <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png" />
     <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png" />
     <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png" />
@@ -45,13 +50,6 @@ const currentYear = new Date().getFullYear();
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fafbf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#080c1c" media="(prefers-color-scheme: dark)" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     {gtag && (
